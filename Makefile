@@ -1,5 +1,5 @@
-// Written by Steven R. Brandt
-// SPDX-License-Identifier: BSD-3-Clause
+# Written by Steven R. Brandt
+# SPDX-License-Identifier: BSD-3-Clause
 test: test_seccomp test_landlock
 	./test_seccomp
 	./test_landlock
