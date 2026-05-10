@@ -1,4 +1,4 @@
-[<img src="sglogo.jpg">](https://github.com/stevenrbrandt/science-gateway-lockersglogo.jpg)
+[<img src="sglogo-small.jpg">](https://github.com/stevenrbrandt/science-gateway-locker/sglogo-small.jpg)
 # science-gateway-locker
 
 A lightweight C++ sandboxing library for Linux that combines Landlock (filesystem and network restrictions) with seccomp-bpf (syscall filtering). Designed for Science Gateway environments where user-submitted code needs to run with minimal privileges.
