@@ -1,4 +1,4 @@
-# landlockme2
+# science-gateway-locker
 
 A lightweight C++ sandboxing library for Linux that combines Landlock (filesystem and network restrictions) with seccomp-bpf (syscall filtering). Designed for Science Gateway environments where user-submitted code needs to run with minimal privileges.
 
