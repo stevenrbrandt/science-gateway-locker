@@ -5,7 +5,7 @@
  * in a Science Gateway setting.  Blocks syscalls that Landlock does
  * not restrict: UDP sockets, raw sockets, abstract UNIX sockets,
  * netlink sockets, io_uring, eBPF, mount, ptrace, cross-process
- * memory access, memfd_create, and userfaultfd.
+ * memory access, and memfd_create
  *
  * Requires: libseccomp-dev (apt) or libseccomp-devel (dnf)
  *
@@ -47,7 +47,6 @@
  *
  *   --- Miscellaneous ---
  *   12. Blocks memfd_create    — in-memory code execution
- *   13. Blocks userfaultfd     — exploitation primitive
  *
  * Returns 0 on success, -1 on error (errno is set).
  */
@@ -185,16 +184,6 @@ extern "C" int seccompme(void)
      * ---------------------------------------------------------------- */
     rc |= seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EACCES),
                            SCMP_SYS(memfd_create), 0);
-
-    /* ----------------------------------------------------------------
-     * 13. Block userfaultfd
-     *
-     * Lets userspace handle page faults, giving fine-grained control
-     * over memory-access timing.  Used as a primitive in kernel
-     * race-condition exploits.  No scientific code needs it.
-     * ---------------------------------------------------------------- */
-    rc |= seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EACCES),
-                           SCMP_SYS(userfaultfd), 0);
 
     /* ---- Load the filter ---- */
 

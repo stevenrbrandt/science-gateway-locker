@@ -5,7 +5,7 @@
  * in a Science Gateway setting.  Blocks syscalls that Landlock does
  * not restrict: UDP sockets, raw sockets, abstract UNIX sockets,
  * netlink sockets, io_uring, eBPF, mount, ptrace, cross-process
- * memory access, memfd_create, and userfaultfd.
+ * memory access, and memfd_create.
  *
  * Requires: libseccomp-dev (apt) or libseccomp-devel (dnf)
  *
