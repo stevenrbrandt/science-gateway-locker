@@ -28,6 +28,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include "landlock_compat.h"
+#include <filesystem>
 
 extern "C" int landlockme();
 
@@ -217,6 +218,27 @@ static int test_fs_ro_no_create()
     return 0;
 }
 
+// Test: cannot create file in RO directory
+static int test_fs_ro_no_create2()
+{
+    clear_env();
+    std::string cwd = std::filesystem::current_path();
+    setenv("LL_FS_RO", cwd.c_str(), 1);
+    setenv("LL_FS_RW", g_rw_dir.c_str(), 1);
+    setenv("LL_TCP_BIND", "", 1);
+    setenv("LL_TCP_CONNECT", "", 1);
+    printf("test_fs_ro_no_create2()\n");
+    printf("  LL_FS_RO=%s\n", cwd.c_str());
+    printf("  LL_FS_RW=%s\n", g_rw_dir.c_str());
+    if (landlockme() != 0) return 99;
+    std::string outfile = cwd + "/new_file.txt";
+    printf("  OUTFILE=%s\n", outfile.c_str());
+    int fd = open(outfile.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    printf("  fd=%d\n", fd);
+    if (fd >= 0) { close(fd); return 1; }
+    return 0;
+}
+
 // Test: can read and write in RW directory
 static int test_fs_rw_read_write()
 {
@@ -402,6 +424,7 @@ int main()
     report("RO dir: can read",           run_in_child(test_fs_ro_read) == 0);
     report("RO dir: cannot write",       run_in_child(test_fs_ro_no_write) == 0);
     report("RO dir: cannot create file", run_in_child(test_fs_ro_no_create) == 0);
+    report("RO dir: cannot create file2", run_in_child(test_fs_ro_no_create2) == 0);
     report("RW dir: can read and write", run_in_child(test_fs_rw_read_write) == 0);
     report("Denied dir: no access",      run_in_child(test_fs_denied_dir) == 0);
 

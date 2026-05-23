@@ -79,7 +79,6 @@ static int populate_ruleset_fs(
         .parent_fd = -1,
     };
     env_path_name = GetEnv(env_var);
-    unsetenv(env_var);
     std::vector<std::string> path_list;
     parse_path(env_path_name, path_list);
     if (path_list.size() == 1 && path_list[0].size() == 0) {
@@ -123,7 +122,6 @@ static int populate_ruleset_net(const char *const env_var, const int ruleset_fd,
         .port = 0,
     };
     std::string env_port_name = GetEnv(env_var);
-    unsetenv(env_var);
     std::vector<std::string> port_list;
     parse_path(env_port_name, port_list);
     if (port_list.size() == 1 && port_list[0].size() == 0) {
@@ -221,6 +219,5 @@ extern "C" int landlockme()
         return 6;
     }
     close(ruleset_fd);
-    std::cout << "<<LOCKED>>" << std::endl;
     return 0;
 }

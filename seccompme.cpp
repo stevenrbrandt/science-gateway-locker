@@ -200,7 +200,6 @@ extern "C" int seccompme(void)
         errno = -rc;
         return -1;
     }
-    std::cout << "<<SECCOMPED>>" << std::endl;
 
     return 0;
 }
